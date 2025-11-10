@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line_utils.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jaialons <jaialons@student.42madrid.com    +#+  +:+       +#+        */
+/*   By: jaime <jaime@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 19:24:38 by jaialons          #+#    #+#             */
-/*   Updated: 2025/10/21 17:23:32 by jaialons         ###   ########.fr       */
+/*   Updated: 2025/11/10 15:32:50 by jaime            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-int	ft_strlen_gnl(const char *s)
+size_t	ft_strlen_gnl(const char *s)
 {
 	int	i;
 

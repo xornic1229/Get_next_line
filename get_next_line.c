@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jaialons <jaialons@student.42madrid.com    +#+  +:+       +#+        */
+/*   By: jaime <jaime@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 19:24:36 by jaialons          #+#    #+#             */
-/*   Updated: 2025/10/21 17:42:59 by jaialons         ###   ########.fr       */
+/*   Updated: 2025/11/10 15:26:00 by jaime            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,13 +30,81 @@ int	found_newline(char *s)
 
 char	*read_and_store(int fd, char *leftover)
 {
+	char	*buffer;
+	int		bytes_read;
+
+	buffer = (char *)malloc((BUFFER_SIZE + 1) * sizeof(char));
+	if (!buffer)
+		return (NULL);
+	bytes_read = 1;
+	while (!found_newline(leftover) && bytes_read != 0)
+	{
+		bytes_read = read(fd, buffer, BUFFER_SIZE);
+		if (bytes_read == -1)
+		{
+			free(buffer);
+			return (NULL);
+		}
+		buffer[bytes_read] = '\0';
+		leftover = ft_strjoin_gnl(leftover, buffer);
+	}
+	free(buffer);
+	return (leftover);
 }
+
 char	*extract_line(char *leftover)
 {
+	int		i;
+	char	*line;
+
+	if (!leftover || leftover[0] == '\0')
+		return (NULL);
+	i = 0;
+	while (leftover[i] && leftover[i] != '\n')
+		i++;
+	if (leftover[i] == '\n')
+		i++;
+	line = (char *)malloc((i + 1) * sizeof(char));
+	if (!line)
+		return (NULL);
+	i = 0;
+	while (leftover[i] && leftover[i] != '\n')
+	{
+		line[i] = leftover[i];
+		i++;
+	}
+	if (leftover[i] == '\n')
+	{
+		line[i] = leftover[i];
+		i++;
+	}
+	line[i] = '\0';
+	return (line);
 }
 
 char	*clean_leftover(char *leftover)
 {
+	char *new_leftover;
+	int	i;
+	int	j;
+	i = 0;
+	while (leftover[i] && leftover[i] != '\n')
+		i++;
+	if (!leftover[i])
+	{
+		free(leftover);
+		return (NULL);
+	}
+	new_leftover = (char *)malloc((ft_strlen_gnl(leftover) - i) * sizeof(char));
+	if (!new_leftover)
+		return (NULL);
+	i++;
+	j = 0;
+	while (leftover[i])
+		new_leftover[j++] = leftover[i++];
+	new_leftover[j] = '\0';
+	free(leftover);
+	return (new_leftover);
 }
 
 char	*get_next_line(int fd)
