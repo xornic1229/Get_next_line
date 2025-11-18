@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jaime <jaime@student.42.fr>                +#+  +:+       +#+        */
+/*   By: jaialons <jaialons@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 19:24:36 by jaialons          #+#    #+#             */
-/*   Updated: 2025/11/10 15:26:00 by jaime            ###   ########.fr       */
+/*   Updated: 2025/11/18 16:52:20 by jaialons         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,7 @@ char	*read_and_store(int fd, char *leftover)
 		if (bytes_read == -1)
 		{
 			free(buffer);
+			free(leftover);
 			return (NULL);
 		}
 		buffer[bytes_read] = '\0';
@@ -74,19 +75,17 @@ char	*extract_line(char *leftover)
 		i++;
 	}
 	if (leftover[i] == '\n')
-	{
-		line[i] = leftover[i];
-		i++;
-	}
+		line[i++] = '\n';
 	line[i] = '\0';
 	return (line);
 }
 
 char	*clean_leftover(char *leftover)
 {
-	char *new_leftover;
-	int	i;
-	int	j;
+	char	*new_leftover;
+	int		i;
+	int		j;
+
 	i = 0;
 	while (leftover[i] && leftover[i] != '\n')
 		i++;
